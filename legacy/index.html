@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-Fitness — Gym in Hassan, Karnataka</title>
+<meta name="description" content="D-Fitness is a gym in Hassan, Karnataka. Explore programs, visit the gym and ask about membership.">
+<meta name="theme-color" content="#0a0a0b">
+<script>
+  history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  document.documentElement.classList.add("js");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ───────────── Tokens ───────────── */
+:root {
+  --raw-ink-1000: #000000;
+  --raw-ink-950: #0a0a0b;
+  --raw-ink-900: #111214;
+  --raw-ink-800: #1a1b1e;
+  --raw-ink-700: #2a2c30;
+  --raw-bone-50: #f3efe6;
+  --raw-bone-200: #e0d9ca;
+  --raw-bone-alpha-60: rgb(243 239 230 / 0.62);
+  --raw-bone-alpha-08: rgb(243 239 230 / 0.08);
+  --raw-ink-alpha-55: rgb(10 10 11 / 0.58);
+  --raw-ink-alpha-08: rgb(10 10 11 / 0.08);
+  --raw-lime-400: #c8ff2e;
+
+  --bg-dark: var(--raw-ink-950);
+  --bg-dark-raised: var(--raw-ink-900);
+  --bg-light: var(--raw-bone-50);
+  --fg-on-dark: var(--raw-bone-50);
+  --fg-on-dark-muted: var(--raw-bone-alpha-60);
+  --fg-on-light: var(--raw-ink-950);
+  --fg-on-light-muted: var(--raw-ink-alpha-55);
+  --line-on-dark: var(--raw-ink-700);
+  --line-on-light: var(--raw-bone-200);
+  --contour-dark: var(--raw-bone-alpha-08);
+  --contour-light: var(--raw-ink-alpha-08);
+  --accent: var(--raw-lime-400);
+
+  --font-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+  --gutter: clamp(1.25rem, 2.2222vw, 2rem);
+  --header-h: 4.5rem;
+  --type-impact: clamp(4.25rem, 12.2vw, 11.5rem);
+  --type-head: clamp(3rem, 7.6vw, 7.25rem);
+  --type-title: clamp(1.75rem, 2.4vw, 2.375rem);
+  --type-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --type-body: 0.9375rem;
+  --type-eyebrow: 0.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; min-height: 100lvh;
+  background: var(--bg-dark); color: var(--fg-on-dark);
+  font-family: var(--font-sans); font-size: var(--type-body); line-height: 1.45;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.light :focus-visible, .lime :focus-visible { outline-color: var(--fg-on-light); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--accent); color: var(--fg-on-light); padding: .75rem 1rem; font-weight: 700; text-transform: uppercase; }
+.skip:focus { top: 1rem; }
+
+.upper { text-transform: uppercase; }
+.display { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: .9; letter-spacing: -0.01em; }
+.eyebrow { display: inline-flex; align-items: center; gap: .625rem; font-size: var(--type-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; line-height: 1; }
+.eyebrow::before { content: ""; width: .5rem; height: .5rem; background: var(--accent); }
+.light .eyebrow::before { background: var(--fg-on-light); }
+.muted { color: var(--fg-on-dark-muted); }
+.light .muted { color: var(--fg-on-light-muted); }
+.dot { color: var(--accent); }
+.light .dot { color: var(--fg-on-light); }
+.line { display: flex; flex-wrap: wrap; align-items: baseline; }
+
+/* Placeholder markers — every one of these is a value the owner still has to supply. */
+.ph {
+  display: inline-block; border: 1px dashed currentColor; padding: .15em .45em;
+  opacity: .7; font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0;
+}
+.ph::before { content: "To add: "; font-weight: 700; }
+.ph--badge::before { content: ""; }
+
+/* Text engine */
+.split { display: inline-flex; flex-wrap: wrap; column-gap: .25em; }
+.split--letters { column-gap: 0; flex-wrap: nowrap; }
+.split .u { display: inline-block; will-change: transform, opacity; }
+
+/* ───────────── Buttons ───────────── */
+.btn {
+  --h: 3.25rem;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: space-between;
+  gap: 1.75em; height: var(--h); min-width: 13.75rem; padding: 0 1.4rem;
+  font-size: 1rem; font-weight: 500; text-transform: uppercase; line-height: .9; letter-spacing: .02em;
+  transition: color 250ms var(--ease-plate);
+}
+.btn-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.btn-frame .body { fill: transparent; }
+.btn-frame .flood { fill: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-plate); }
+.btn-frame .ring { fill: none; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.btn:hover .flood, .btn:focus-visible .flood { transform: scaleX(1); }
+.btn--ghost { color: var(--accent); }
+.btn--ghost:hover, .btn--ghost:focus-visible { color: var(--fg-on-light); }
+.btn--solid { color: var(--fg-on-light); }
+.btn--solid .body { fill: var(--accent); }
+.btn--solid .flood { fill: var(--fg-on-dark); }
+.btn--solid .ring { stroke: var(--accent); }
+.btn--dark { color: var(--accent); }
+.btn--dark .body { fill: var(--bg-dark); }
+.btn--dark .ring { stroke: var(--bg-dark); }
+.btn--dark:hover, .btn--dark:focus-visible { color: var(--fg-on-light); }
+.light .btn--ghost { color: var(--fg-on-light); }
+.light .btn--ghost .ring { stroke: var(--fg-on-light); }
+.arrow { width: .85em; height: .66em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.25; transition: transform 150ms var(--ease-entrance); }
+.btn:hover .arrow, .btn:focus-visible .arrow, .link-arrow:hover .arrow { transform: translateX(.25rem); }
+.link-arrow { display: inline-flex; align-items: center; gap: .6em; text-transform: uppercase; font-weight: 500; line-height: 1; }
+
+/* Corner brackets */
+.bracketed { position: relative; padding: 1.125rem 1.25rem; }
+.bracketed > .br { position: absolute; width: .625rem; height: .625rem; border: 0 solid currentColor; pointer-events: none; }
+.br.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.br.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.br.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.br.brr { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Stepped-corner photo plate */
+.plate { position: relative; }
+.plate-fill { position: absolute; inset: 0; overflow: hidden; clip-path: url(#plate-clip); background: var(--bg-dark-raised); transition: inset 700ms var(--ease-plate); }
+.plate-fill img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 700ms var(--ease-plate), transform 1200ms var(--ease-plate); }
+.plate-outline { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line-on-dark); stroke-width: 1; overflow: visible; pointer-events: none; }
+.plate-outline path { vector-effect: non-scaling-stroke; }
+.light .plate-outline { stroke: var(--fg-on-light-muted); }
+@media (hover: hover) {
+  .plate:hover .plate-fill { inset: 3%; }
+  .plate:hover .plate-fill img { filter: grayscale(0) contrast(1.02); }
+}
+.img-failed { background: repeating-linear-gradient(45deg, var(--raw-ink-800) 0 12px, var(--raw-ink-900) 12px 24px); }
+
+/* ───────────── Loading veil ───────────── */
+.veil { display: none; }
+.js .veil {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg-dark); color: var(--fg-on-dark);
+}
+.veil-content { display: flex; flex-direction: column; align-items: center; }
+.veil-mark { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 9rem; line-height: .8; }
+.veil-mark .ghost { color: var(--raw-bone-alpha-08); display: block; }
+.veil-mark .fill { position: absolute; inset: 0; color: var(--accent); clip-path: inset(0 0 100% 0); }
+.veil-name { margin-top: 1.75rem; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .18em; line-height: .9; opacity: 0; }
+.veil-meter { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line-on-dark); }
+.veil-meter span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+/* ───────────── Header ───────────── */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 40; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter);
+  transition: background-color 250ms var(--ease-entrance), backdrop-filter 250ms;
+}
+.site-header.is-scrolled { background: rgb(10 10 11 / 0.84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.wordmark { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1; text-transform: uppercase; letter-spacing: .02em; }
+.wordmark .sq { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; background: var(--accent); color: var(--fg-on-light); font-size: 1.125rem; }
+.primary-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+.primary-nav ul { display: flex; gap: 2.75rem; }
+.nav-link { font-size: .9375rem; text-transform: uppercase; line-height: .9; transition: color 150ms var(--ease-entrance); }
+.nav-link:hover { color: var(--accent); }
+.header-cta { font-weight: 700; text-transform: uppercase; line-height: .9; color: var(--accent); white-space: nowrap; }
+.header-cta:hover { color: var(--fg-on-dark); }
+.burger { display: none; padding: .75rem; margin-right: -.75rem; }
+.burger span { display: block; width: 1.5rem; height: 1px; background: currentColor; }
+.burger span + span { margin-top: .3125rem; }
+@media (max-width: 1023px) {
+  .primary-nav, .header-cta { display: none; }
+  .burger { display: block; }
+}
+
+/* Menu sheet */
+.sheet {
+  position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column;
+  background: var(--bg-dark); padding: 1.25rem var(--gutter) 2rem;
+}
+.sheet.is-open { display: flex; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; height: calc(var(--header-h) - 1.25rem); }
+.sheet-close { position: relative; width: 2.75rem; height: 2.75rem; margin-right: -.625rem; }
+.sheet-close span { position: absolute; left: .625rem; top: 50%; width: 1.5rem; height: 1px; background: currentColor; }
+.sheet-close span:first-child { transform: rotate(45deg); }
+.sheet-close span:last-child { transform: rotate(-45deg); }
+.sheet nav { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.sheet nav ul { display: flex; flex-direction: column; gap: 1.25rem; }
+.sheet nav a { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.375rem, 9vw, 3.25rem); text-transform: uppercase; line-height: .95; transition: color 150ms; }
+.sheet nav a:hover, .sheet nav a.is-cta { color: var(--accent); }
+.sheet-foot { color: var(--fg-on-dark-muted); text-transform: uppercase; font-size: .8125rem; }
+
+/* ───────────── Sticky stack ───────────── */
+.stack { position: relative; background: var(--raw-ink-1000); }
+.layer { position: sticky; top: var(--stick, 0px); }
+.layer:nth-child(1) { z-index: 0; }
+.layer:nth-child(2) { z-index: 10; }
+.layer:last-child { position: relative; z-index: 20; top: auto; }
+.layer-inner { transform-origin: center; }
+.layer-shade { position: absolute; inset: 0; background: var(--raw-ink-1000); opacity: 0; pointer-events: none; z-index: 5; }
+
+section { position: relative; isolation: isolate; }
+.dark { background: var(--bg-dark); color: var(--fg-on-dark); }
+.light { background: var(--bg-light); color: var(--fg-on-light); }
+.lime { background: var(--accent); color: var(--fg-on-light); }
+
+.seam { position: absolute; left: 0; right: 0; top: 0; height: 34svh; width: 100%; pointer-events: none; z-index: 1; }
+.contour { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.section-body { position: relative; z-index: 2; }
+
+/* ───────────── Hero ───────────── */
+.hero { min-height: 100lvh; overflow: hidden; display: flex; flex-direction: column; }
+.hero-ghost {
+  position: absolute; left: 50%; bottom: -0.12em; transform: translateX(-50%); z-index: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 700; font-size: 25vw; line-height: .8; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1px rgb(243 239 230 / 0.07);
+}
+.hero .section-body {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2rem 3rem; align-items: center;
+  padding: calc(var(--header-h) + 2.5rem) var(--gutter) 2rem;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 1.75rem; }
+.hero h1 { font-size: var(--type-impact); line-height: .86; }
+.hero-lead { max-width: 34ch; font-size: var(--type-lead); line-height: 1.4; color: var(--fg-on-dark-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.hero-media { position: relative; justify-self: end; width: min(100%, 31rem); }
+.hero-media .plate { aspect-ratio: 4 / 5; will-change: transform; }
+.hero-panel {
+  position: absolute; left: -2.5rem; bottom: 2.25rem; z-index: 3; width: 15rem; background: rgb(10 10 11 / 0.86);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.panel-eyebrow { font-size: var(--type-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); line-height: .9; }
+.panel-list { margin-top: .875rem; display: flex; flex-direction: column; gap: .5rem; text-transform: uppercase; line-height: 1.05; }
+.panel-list dt { font-weight: 700; }
+.hero-foot {
+  position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2rem;
+  padding: 0 var(--gutter) 1.5rem; font-size: .8125rem; text-transform: uppercase; line-height: 1;
+}
+.scroll-cue { display: inline-flex; align-items: center; gap: .75rem; }
+.scroll-cue i { display: block; width: 2.5rem; height: 1px; background: var(--accent); }
+.hero-foot .meta { justify-self: center; color: var(--fg-on-dark-muted); letter-spacing: .08em; }
+.socials { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-self: end; }
+@media (max-width: 1023px) {
+  .hero .section-body { grid-template-columns: 1fr; padding-top: calc(var(--header-h) + 1.5rem); }
+  .hero-media { justify-self: stretch; width: 100%; max-width: 34rem; }
+  .hero-panel { left: auto; right: 1rem; bottom: 1rem; }
+  .hero-foot { grid-template-columns: 1fr auto; }
+  .hero-foot .meta { display: none; }
+}
+@media (max-width: 639px) {
+  .hero-media .plate { aspect-ratio: 5 / 6; }
+  .hero-panel { position: relative; right: auto; bottom: auto; width: 100%; margin-top: 1rem; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .hero-foot .socials { justify-self: start; }
+  .hero-actions .btn { width: 100%; }
+}
+
+/* ───────────── Section scaffolding ───────────── */
+.block { padding: calc(var(--header-h) + clamp(3rem, 7vw, 6rem)) var(--gutter) clamp(4rem, 8vw, 7.5rem); }
+.block-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 1.5rem 3rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.block-head h2 { font-size: var(--type-head); margin-top: 1.25rem; }
+.block-head .intro { font-size: var(--type-lead); line-height: 1.35; text-transform: uppercase; }
+@media (max-width: 767px) { .block-head { grid-template-columns: 1fr; } }
+
+/* Programs */
+.programs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.card { display: flex; flex-direction: column; gap: 1.125rem; transition: opacity 700ms var(--ease-plate); }
+.card .plate { aspect-ratio: 710 / 520; }
+.card-index { font-family: var(--font-display); font-weight: 500; font-size: 1rem; letter-spacing: .04em; }
+.card h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--type-title); text-transform: uppercase; line-height: .95; }
+.card p { color: var(--fg-on-light-muted); max-width: 32ch; }
+.card-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; padding-top: .875rem; border-top: 1px solid var(--line-on-light); font-size: .8125rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .programs-grid:has(.card:hover) .card:not(:hover) { opacity: .35; }
+}
+@media (max-width: 1100px) { .programs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; } }
+@media (max-width: 559px) { .programs-grid { grid-template-columns: 1fr; } }
+
+/* Approach */
+.approach-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.approach-media .plate { aspect-ratio: 4 / 5; max-width: 30rem; }
+.principles { counter-reset: p; }
+.principle { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .5rem 1.5rem; padding: 1.75rem 0; position: relative; }
+.principle::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line-on-dark); transform-origin: left; transform: scaleX(var(--rule, 1)); }
+.principle-num { font-family: var(--font-display); font-weight: 500; font-size: 2.375rem; line-height: .72; letter-spacing: -0.04em; color: var(--accent); }
+.principle h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--type-title); text-transform: uppercase; line-height: .95; }
+.principle p { grid-column: 2; color: var(--fg-on-dark-muted); max-width: 44ch; font-size: 1rem; }
+@media (max-width: 899px) { .approach-grid { grid-template-columns: 1fr; } }
+
+/* Coaches */
+.coach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.coach { display: flex; flex-direction: column; gap: 1rem; }
+.coach-photo {
+  aspect-ratio: 4 / 5; display: grid; place-items: center; border: 1px dashed var(--fg-on-light-muted);
+  background: repeating-linear-gradient(135deg, transparent 0 14px, var(--raw-ink-alpha-08) 14px 15px);
+}
+.coach-photo svg { width: 28%; fill: none; stroke: var(--fg-on-light-muted); stroke-width: 1; }
+.coach h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; line-height: 1; }
+@media (max-width: 767px) { .coach-grid { grid-template-columns: 1fr 1fr; } .coach:nth-child(3) { display: none; } }
+
+/* Membership */
+.membership { overflow: hidden; }
+.membership .section-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 2.5rem 3rem; align-items: end; padding: calc(var(--header-h) + clamp(2rem, 6vw, 5rem)) var(--gutter) clamp(4rem, 9vw, 8rem); }
+.membership h2 { font-size: var(--type-head); margin-top: 1.25rem; }
+.membership .eyebrow::before { background: var(--fg-on-light); }
+.membership-side { display: flex; flex-direction: column; gap: 1.75rem; }
+.membership-side p { font-size: var(--type-lead); text-transform: uppercase; line-height: 1.25; }
+.membership-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.membership .link-arrow { font-size: .9375rem; }
+.membership-stripe { position: absolute; inset: auto 0 0; height: 1.5rem; background: repeating-linear-gradient(90deg, var(--bg-dark) 0 1.5rem, transparent 1.5rem 3rem); opacity: .9; }
+@media (max-width: 899px) { .membership .section-body { grid-template-columns: 1fr; } }
+
+/* Join */
+.join-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.steps { position: relative; padding-left: 3.5rem; }
+.rail { position: absolute; left: .75rem; top: .5rem; bottom: .5rem; width: 1px; }
+.rail-track { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgb(243 239 230 / 0.2) 0 6px, transparent 6px 12px); }
+.rail-progress { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--fg-on-dark); }
+.rail-mark { position: absolute; left: 0; top: 0; width: .625rem; height: .625rem; margin: -.3125rem 0 0 -.3125rem; background: var(--accent); }
+.step { padding: 0 0 clamp(2.5rem, 5vw, 4rem); }
+.step:last-child { padding-bottom: 0; }
+.step-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3vw, 2.5rem); line-height: .9; color: var(--accent); }
+.step h3 { margin-top: .75rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); text-transform: uppercase; line-height: .92; }
+.step p { margin-top: .875rem; max-width: 40ch; color: var(--fg-on-dark-muted); font-size: 1rem; }
+.contact-panel { position: sticky; top: calc(var(--header-h) + 1.5rem); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; background: var(--bg-dark-raised); }
+.contact-list { display: flex; flex-direction: column; }
+.contact-list > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .875rem 0; border-top: 1px solid var(--line-on-dark); }
+.contact-list dt { font-size: var(--type-eyebrow); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-on-dark-muted); padding-top: .15rem; }
+.contact-list dd { text-transform: uppercase; line-height: 1.25; display: flex; flex-direction: column; gap: .375rem; align-items: flex-start; }
+.contact-panel .btn { width: 100%; }
+@media (max-width: 899px) {
+  .join-grid { grid-template-columns: 1fr; }
+  .contact-panel { position: relative; top: auto; }
+}
+@media (max-width: 479px) { .contact-list > div { grid-template-columns: 1fr; gap: .375rem; } }
+
+/* ───────────── Footer ───────────── */
+.site-footer { position: relative; isolation: isolate; min-height: 100lvh; background: var(--accent); overflow: hidden; container-type: inline-size; }
+.footer-panel { position: absolute; inset: 1rem; overflow: hidden; background: var(--bg-dark); color: var(--fg-on-dark); }
+.footer-figure {
+  position: absolute; z-index: 1; right: clamp(1rem, 12vw, 14rem); bottom: 1rem; width: min(38cqw, 34rem); aspect-ratio: 4 / 5;
+  will-change: transform;
+}
+.footer-figure img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(.85);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%); }
+.footer-body { position: relative; z-index: 2; min-height: 100lvh; padding: calc(var(--header-h) + 1.5rem) calc(1rem + var(--gutter)) calc(1rem + var(--gutter)); display: grid; grid-template-rows: auto 1fr auto; gap: 2rem; color: var(--fg-on-dark); }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.footer-top h2 { font-size: clamp(2.75rem, 5.6vw, 5.5rem); text-align: right; color: var(--accent); display: flex; flex-direction: column; align-items: flex-end; }
+.footer-top h2 .line { justify-content: flex-end; }
+.footer-top h2 .dot { color: var(--fg-on-dark); }
+.footer-nav { align-self: center; }
+.footer-nav ul { display: flex; flex-direction: column; gap: .75rem; }
+.footer-nav a { display: block; width: max-content; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.875rem, 2.6vw, 2.5rem); text-transform: uppercase; line-height: .95; transition: color 150ms; }
+.footer-nav a:hover { color: var(--accent); }
+.footer-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem 2rem; align-items: end; text-transform: uppercase; font-size: .8125rem; line-height: 1.2; }
+.footer-foot .copy { color: rgb(243 239 230 / 0.45); max-width: 26ch; }
+.footer-foot .socials { justify-self: end; }
+.footer-foot .socials a:hover { color: var(--accent); }
+.credit { margin-top: .5rem; text-transform: none; font-size: .75rem; }
+@media (max-width: 1023px) {
+  .footer-figure { right: 1rem; width: 46cqw; opacity: .55; }
+}
+@media (max-width: 767px) {
+  .site-footer, .footer-body { min-height: 0; }
+  .footer-figure { display: none; }
+  .footer-top { flex-direction: column; }
+  .footer-top h2 { text-align: left; align-items: flex-start; }
+  .footer-top h2 .line { justify-content: flex-start; }
+  .footer-nav { align-self: stretch; }
+  .footer-nav li { border-bottom: 1px solid rgb(243 239 230 / 0.15); }
+  .footer-nav a { width: 100%; padding: .5rem 0; display: flex; justify-content: space-between; }
+  .footer-nav a::after { content: "→"; color: var(--accent); font-family: var(--font-sans); font-weight: 400; }
+  .footer-foot { grid-template-columns: 1fr; }
+  .footer-foot .socials { justify-self: start; }
+  .footer-foot .btn { width: 100%; }
+}
+
+/* Asset failure banner */
+.asset-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 70; background: #ff6b00; color: #000; padding: .75rem 1rem; font-size: .8125rem; font-weight: 500; display: none; }
+.asset-banner.is-on { display: block; }
+
+/* JS-off & reduced motion: everything is simply visible */
+.js [data-reveal]:not([data-reveal="words"]):not([data-reveal="letters"]) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; }
+  .plate-fill, .plate-fill img, .card, .btn-frame .flood, .arrow { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared clip path for the stepped-corner photo plates -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <clipPath id="plate-clip" clipPathUnits="objectBoundingBox">
+    <path d="M 0.01915,0.00107H 0.98085C 0.98574,0.00107 0.99044,0.00300 0.99390,0.00642C 0.99736,0.00984 0.99930,0.01449 0.99930,0.01933V 0.88815C 0.99930,0.89299 0.99736,0.89763 0.99390,0.90105C 0.99044,0.90448 0.98574,0.90640 0.98085,0.90640H 0.64733C 0.63864,0.90640 0.63007,0.90834 0.62224,0.91206C 0.61442,0.91579 0.60754,0.92122 0.60212,0.92794L 0.56153,0.97830C 0.55635,0.98474 0.54976,0.98993 0.54227,0.99350C 0.53478,0.99707 0.52656,0.99892 0.51825,0.99892H 0.01915C 0.01426,0.99892 0.00956,0.99700 0.00610,0.99358C 0.00264,0.99016 0.00070,0.98551 0.00070,0.98067V 0.01933C 0.00070,0.01449 0.00264,0.00984 0.00610,0.00642C 0.00956,0.00300 0.01426,0.00107 0.01915,0.00107Z"/>
+  </clipPath>
+</svg>
+
+<!-- Loading veil -->
+<div class="veil" role="status" aria-label="Loading D-Fitness">
+  <div class="veil-content">
+    <div class="veil-mark" aria-hidden="true"><span class="ghost">D</span><span class="fill">D</span></div>
+    <p class="veil-name">D-Fitness</p>
+  </div>
+  <div class="veil-meter"><span></span></div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="D-Fitness — back to top"><span class="sq" aria-hidden="true">D</span><span aria-hidden="true">-Fitness</span></a>
+  <nav class="primary-nav" aria-label="Primary">
+    <ul>
+      <li><a class="nav-link" href="#programs">Programs</a></li>
+      <li><a class="nav-link" href="#approach">Approach</a></li>
+      <li><a class="nav-link" href="#coaches">Coaches</a></li>
+      <li><a class="nav-link" href="#membership">Membership</a></li>
+      <li><a class="nav-link" href="#join">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="header-cta" href="#join"><span aria-hidden="true">[ </span>Join now<span aria-hidden="true"> → ]</span></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-sheet"><span></span><span></span></button>
+</header>
+
+<div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-top">
+    <a class="wordmark" href="#top" data-close aria-label="D-Fitness — back to top"><span class="sq" aria-hidden="true">D</span><span aria-hidden="true">-Fitness</span></a>
+    <button class="sheet-close" type="button" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#programs" data-close>Programs</a></li>
+      <li><a href="#approach" data-close>Approach</a></li>
+      <li><a href="#coaches" data-close>Coaches</a></li>
+      <li><a href="#membership" data-close>Membership</a></li>
+      <li><a href="#join" data-close>Contact</a></li>
+      <li><a href="#join" data-close class="is-cta">Join now →</a></li>
+    </ul>
+  </nav>
+  <p class="sheet-foot">Hassan, Karnataka, India</p>
+</div>
+
+<main id="main">
+  <div class="stack" id="top">
+
+    <!-- 1 — Hero -->
+    <div class="layer">
+      <div class="layer-inner">
+        <section class="hero dark" data-hero aria-labelledby="hero-title">
+          <canvas class="contour" data-contour="--contour-dark" aria-hidden="true"></canvas>
+          <div class="hero-ghost" aria-hidden="true">D-Fitness</div>
+          <div class="section-body">
+            <div class="hero-copy">
+              <p class="eyebrow" data-reveal="fade" data-delay="0">Gym · Hassan, Karnataka</p>
+              <h1 id="hero-title" class="display">
+                <span class="line" data-reveal="words" data-delay="180" data-stagger="110">Train with</span>
+                <span class="line"><span data-reveal="words" data-delay="290" data-stagger="110">intent</span><span class="dot" data-reveal="fade" data-delay="520">.</span></span>
+              </h1>
+              <p class="hero-lead" data-reveal="words" data-delay="600" data-stagger="22" data-config="copy">D-Fitness is a gym in Hassan for people who want to train with purpose. Come in, see the floor, and find the way of training that fits you.</p>
+              <div class="hero-actions" data-reveal="rise" data-delay="900">
+                <a class="btn btn--solid" href="#join">
+                  <svg class="btn-frame" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true"><path class="body" d="M0 0H220V43L211 52H0Z"/><path class="flood" d="M0 0H220V43L211 52H0Z"/><path class="ring" d="M0.5 0.5H219.5V42.8L210.8 51.5H0.5Z"/></svg>
+                  Join now <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg>
+                </a>
+                <a class="link-arrow" href="#programs">Explore programs <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg></a>
+              </div>
+            </div>
+
+            <div class="hero-media" data-reveal="rise-lg" data-delay="420">
+              <div class="plate" data-tilt>
+                <div class="plate-fill">
+                  <img id="hero-img" src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1200&q=75&auto=format&fit=crop" width="1200" height="1500" alt="Athlete crouched beside a loaded barbell in a dark gym (stock photograph)" fetchpriority="high" crossorigin="anonymous">
+                </div>
+                <svg class="plate-outline" viewBox="0 0 710.995 462.995" preserveAspectRatio="none" aria-hidden="true"><path d="M13.6168 0.497469H697.378C700.858 0.497469 704.195 1.38786 706.655 2.97277C709.115 4.55769 710.498 6.70729 710.498 8.94869V411.208C710.498 413.449 709.115 415.599 706.655 417.183C704.195 418.768 700.858 419.659 697.378 419.659H460.249C454.073 419.659 447.976 420.555 442.411 422.281C436.847 424.008 431.958 426.519 428.107 429.63L399.246 452.95C395.559 455.928 390.878 458.333 385.55 459.986C380.223 461.639 374.385 462.497 368.472 462.497H13.6168C10.1373 462.497 6.80038 461.607 4.34003 460.022C1.87968 458.437 0.497469 456.288 0.497469 454.046V8.94869C0.497469 6.70729 1.87968 4.55769 4.34003 2.97277C6.80038 1.38786 10.1373 0.497469 13.6168 0.497469Z"/></svg>
+              </div>
+              <div class="hero-panel bracketed" data-reveal="rise" data-delay="1100">
+                <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+                <p class="panel-eyebrow">Find us</p>
+                <dl class="panel-list">
+                  <dt>Hassan</dt>
+                  <dd>Karnataka, India</dd>
+                  <!-- EDIT: replace with real opening hours -->
+                  <dd><span class="ph">opening hours</span></dd>
+                </dl>
+                <a class="link-arrow" style="margin-top:1rem;color:var(--accent);font-size:.8125rem" href="https://www.google.com/maps/search/?api=1&amp;query=D-Fitness%20Hassan%20Karnataka" target="_blank" rel="noopener">Search on Maps <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-foot" data-reveal="rise" data-delay="1500">
+            <a class="scroll-cue" href="#programs"><i aria-hidden="true"></i>Scroll to explore</a>
+            <span class="meta">Est. Hassan · KA · IN</span>
+            <!-- EDIT: replace placeholders with real profile links, e.g. <a href="https://instagram.com/…">Instagram</a> -->
+            <div class="socials"><span class="ph">Instagram link</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="layer-shade" aria-hidden="true"></div>
+    </div>
+
+    <!-- 2 — Programs -->
+    <div class="layer">
+      <div class="layer-inner">
+        <section class="light" id="programs" aria-labelledby="programs-title">
+          <canvas class="seam" data-seam="--bg-dark" aria-hidden="true"></canvas>
+          <div class="section-body block">
+            <div class="block-head">
+              <div>
+                <p class="eyebrow" data-reveal="fade">01 / Programs</p>
+                <h2 id="programs-title" class="display">
+                  <span class="line" data-reveal="words">Find your</span>
+                  <span class="line"><span data-reveal="words" data-delay="130">training</span><span class="dot" data-reveal="fade" data-delay="240">.</span></span>
+                </h2>
+              </div>
+              <p class="intro" data-reveal="words" data-stagger="30" data-delay="260" data-config="copy">Pick the way you want to train, then ask us which option suits your goals.</p>
+            </div>
+
+            <!-- EDIT: confirm each program offered at D-Fitness. Remove a card if not offered,
+                 and delete its "Availability to confirm" badge once confirmed. -->
+            <ul class="programs-grid">
+              <li class="card" data-reveal="rise" data-delay="0">
+                <div class="plate"><div class="plate-fill"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=70&auto=format&fit=crop" width="900" height="660" loading="lazy" alt="Person gripping a loaded barbell before a lift (stock photograph)" crossorigin="anonymous"></div></div>
+                <span class="card-index">01</span>
+                <h3>Strength training</h3>
+                <p>Build strength with free weights and barbell work, progressing at a pace that suits you.</p>
+                <div class="card-foot"><span class="ph ph--badge">Availability to confirm</span><a class="link-arrow" href="#join">Ask <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">about strength training</span></a></div>
+              </li>
+              <li class="card" data-reveal="rise" data-delay="90">
+                <div class="plate"><div class="plate-fill"><img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=900&q=70&auto=format&fit=crop" width="900" height="660" loading="lazy" alt="Person doing push-ups on dumbbells (stock photograph)" crossorigin="anonymous"></div></div>
+                <span class="card-index">02</span>
+                <h3>Personal training</h3>
+                <p>One-to-one sessions planned around your goals, schedule and experience.</p>
+                <div class="card-foot"><span class="ph ph--badge">Availability to confirm</span><a class="link-arrow" href="#join">Ask <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">about personal training</span></a></div>
+              </li>
+              <li class="card" data-reveal="rise" data-delay="180">
+                <div class="plate"><div class="plate-fill"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=900&q=70&auto=format&fit=crop" width="900" height="660" loading="lazy" alt="Battle ropes laid out on a gym floor (stock photograph)" crossorigin="anonymous"></div></div>
+                <span class="card-index">03</span>
+                <h3>Group classes</h3>
+                <p>Train alongside others in structured, coached sessions.</p>
+                <div class="card-foot"><span class="ph ph--badge">Availability to confirm</span><a class="link-arrow" href="#join">Ask <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">about group classes</span></a></div>
+              </li>
+              <li class="card" data-reveal="rise" data-delay="270">
+                <div class="plate"><div class="plate-fill"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=70&auto=format&fit=crop" width="900" height="660" loading="lazy" alt="Rows of dumbbells on a rack in a gym (stock photograph)" crossorigin="anonymous"></div></div>
+                <span class="card-index">04</span>
+                <h3>Open gym</h3>
+                <p>Use the floor on your own terms and follow your own programme.</p>
+                <div class="card-foot"><span class="ph ph--badge">Availability to confirm</span><a class="link-arrow" href="#join">Ask <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">about open gym</span></a></div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="layer-shade" aria-hidden="true"></div>
+    </div>
+
+    <!-- 3 — Approach (last layer: covers, never covered) -->
+    <div class="layer">
+      <section class="dark" id="approach" aria-labelledby="approach-title">
+        <canvas class="seam" data-seam="--bg-light" aria-hidden="true"></canvas>
+        <div class="section-body block">
+          <div class="block-head">
+            <div>
+              <p class="eyebrow" data-reveal="fade">02 / Approach</p>
+              <h2 id="approach-title" class="display">
+                <span class="line" data-reveal="words">Why train</span>
+                <span class="line"><span data-reveal="words" data-delay="130">here</span><span class="dot" data-reveal="fade" data-delay="240">.</span></span>
+              </h2>
+            </div>
+            <p class="intro muted" data-reveal="words" data-stagger="30" data-delay="260" data-config="copy">No shortcuts. Turn up, train with purpose, and build on it week after week.</p>
+          </div>
+
+          <div class="approach-grid">
+            <div class="approach-media" data-reveal="rise-lg">
+              <div class="plate">
+                <div class="plate-fill"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=1000&q=70&auto=format&fit=crop" width="1000" height="1250" loading="lazy" alt="Close-up of hands and trainers as a lifter sets up at a barbell (stock photograph)" crossorigin="anonymous"></div>
+                <svg class="plate-outline" viewBox="0 0 710.995 462.995" preserveAspectRatio="none" aria-hidden="true"><path d="M13.6168 0.497469H697.378C700.858 0.497469 704.195 1.38786 706.655 2.97277C709.115 4.55769 710.498 6.70729 710.498 8.94869V411.208C710.498 413.449 709.115 415.599 706.655 417.183C704.195 418.768 700.858 419.659 697.378 419.659H460.249C454.073 419.659 447.976 420.555 442.411 422.281C436.847 424.008 431.958 426.519 428.107 429.63L399.246 452.95C395.559 455.928 390.878 458.333 385.55 459.986C380.223 461.639 374.385 462.497 368.472 462.497H13.6168C10.1373 462.497 6.80038 461.607 4.34003 460.022C1.87968 458.437 0.497469 456.288 0.497469 454.046V8.94869C0.497469 6.70729 1.87968 4.55769 4.34003 2.97277C6.80038 1.38786 10.1373 0.497469 13.6168 0.497469Z"/></svg>
+              </div>
+            </div>
+            <ol class="principles">
+              <li class="principle" data-reveal="rule" data-delay="0">
+                <span class="principle-num" aria-hidden="true">01</span>
+                <h3>See it first</h3>
+                <p>Visit before you join. Walk the floor, ask your questions, and decide whether it fits how you want to train.</p>
+              </li>
+              <li class="principle" data-reveal="rule" data-delay="110">
+                <span class="principle-num" aria-hidden="true">02</span>
+                <h3>Start where you are</h3>
+                <p>Tell us your goals and your experience, and begin at a level that makes sense for you.</p>
+              </li>
+              <li class="principle" data-reveal="rule" data-delay="220">
+                <span class="principle-num" aria-hidden="true">03</span>
+                <h3>Train with intent</h3>
+                <p>Give every session a purpose. Keep it simple, track what you do, and repeat it.</p>
+              </li>
+              <li class="principle" data-reveal="rule" data-delay="330">
+                <span class="principle-num" aria-hidden="true">04</span>
+                <h3>Keep showing up</h3>
+                <p>Progress is built on consistency. The best plan is one you can keep following.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4 — Coaches -->
+  <section class="light" id="coaches" aria-labelledby="coaches-title">
+    <canvas class="seam" data-seam="--bg-dark" aria-hidden="true"></canvas>
+    <div class="section-body block">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">03 / Coaches</p>
+          <h2 id="coaches-title" class="display">
+            <span class="line" data-reveal="words">Meet the</span>
+            <span class="line"><span data-reveal="words" data-delay="130">coaches</span><span class="dot" data-reveal="fade" data-delay="240">.</span></span>
+          </h2>
+        </div>
+        <p class="intro" data-reveal="words" data-stagger="30" data-delay="260" data-config="copy">Coach profiles are coming soon. Ask at the gym to meet the team.</p>
+      </div>
+      <!-- EDIT: replace each placeholder with a real coach: photo (<img>), name and role.
+           Only add qualifications that the coach actually holds. -->
+      <ul class="coach-grid">
+        <li class="coach" data-reveal="rise" data-delay="0">
+          <div class="coach-photo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="9"/><path d="M7 46c0-10 7.6-17 17-17s17 7 17 17"/></svg></div>
+          <h3><span class="ph">Coach name</span></h3>
+          <p><span class="ph">Role or speciality</span></p>
+        </li>
+        <li class="coach" data-reveal="rise" data-delay="90">
+          <div class="coach-photo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="9"/><path d="M7 46c0-10 7.6-17 17-17s17 7 17 17"/></svg></div>
+          <h3><span class="ph">Coach name</span></h3>
+          <p><span class="ph">Role or speciality</span></p>
+        </li>
+        <li class="coach" data-reveal="rise" data-delay="180">
+          <div class="coach-photo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="9"/><path d="M7 46c0-10 7.6-17 17-17s17 7 17 17"/></svg></div>
+          <h3><span class="ph">Coach name</span></h3>
+          <p><span class="ph">Role or speciality</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Member stories: intentionally omitted until real testimonials are available.
+       To add, insert a section here with each quote, the member's name (with permission) and nothing invented. -->
+
+  <!-- 5 — Membership -->
+  <section class="lime membership" id="membership" aria-labelledby="membership-title">
+    <div class="section-body">
+      <div>
+        <p class="eyebrow" data-reveal="fade">04 / Membership</p>
+        <h2 id="membership-title" class="display">
+          <span class="line" data-reveal="words">Ask about</span>
+          <span class="line"><span data-reveal="words" data-delay="130">membership</span><span class="dot" data-reveal="fade" data-delay="240" style="color:var(--fg-on-light)">.</span></span>
+        </h2>
+      </div>
+      <div class="membership-side">
+        <!-- EDIT: if you want to publish prices, add the real plans and terms here. -->
+        <p data-reveal="words" data-stagger="30" data-delay="260" data-config="copy">Plans and pricing are shared directly. Get in touch or visit the gym to hear about the current options.</p>
+        <div class="membership-actions" data-reveal="rise" data-delay="480">
+          <a class="btn btn--dark" href="#join">
+            <svg class="btn-frame" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true"><path class="body" d="M0 0H220V43L211 52H0Z"/><path class="flood" d="M0 0H220V43L211 52H0Z"/><path class="ring" d="M0.5 0.5H219.5V42.8L210.8 51.5H0.5Z"/></svg>
+            Ask about membership <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="membership-stripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6 — Join / contact -->
+  <section class="dark" id="join" aria-labelledby="join-title">
+    <canvas class="seam" data-seam="--accent" data-seam-accent="--bg-light" aria-hidden="true"></canvas>
+    <div class="section-body block">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">05 / Join</p>
+          <h2 id="join-title" class="display">
+            <span class="line" data-reveal="words">Start</span>
+            <span class="line"><span data-reveal="words" data-delay="130">today</span><span class="dot" data-reveal="fade" data-delay="240">.</span></span>
+          </h2>
+        </div>
+        <p class="intro muted" data-reveal="words" data-stagger="30" data-delay="260" data-config="copy">Four steps from first message to first session.</p>
+      </div>
+
+      <div class="join-grid">
+        <div class="steps">
+          <div class="rail" aria-hidden="true"><span class="rail-track"></span><span class="rail-progress"></span><span class="rail-mark"></span></div>
+          <ol>
+          <li class="step" data-reveal="rise">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Get in touch</h3>
+            <p>Call, message or email using the details on this page.</p>
+          </li>
+          <li class="step" data-reveal="rise">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Visit the gym</h3>
+            <p>Come in, see the floor and ask your questions.</p>
+          </li>
+          <li class="step" data-reveal="rise">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Choose a membership</h3>
+            <p>Pick the option that fits how often you want to train.</p>
+          </li>
+          <li class="step" data-reveal="rise">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Start training</h3>
+            <p>Show up for your first session and build from there.</p>
+          </li>
+          </ol>
+        </div>
+
+        <!-- EDIT: replace every "To add" placeholder with real details.
+             Phone:    <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+             WhatsApp: <a href="https://wa.me/91XXXXXXXXXX">Message on WhatsApp</a>
+             Email:    <a href="mailto:hello@example.com">hello@example.com</a> -->
+        <aside class="contact-panel bracketed" aria-label="Contact details" data-reveal="rise-lg" data-delay="200">
+          <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+          <p class="panel-eyebrow">Contact D-Fitness</p>
+          <dl class="contact-list">
+            <div><dt>Address</dt><dd><span class="ph">street address</span><span>Hassan, Karnataka, India</span></dd></div>
+            <div><dt>Hours</dt><dd><span class="ph">opening hours</span></dd></div>
+            <div><dt>Phone</dt><dd><span class="ph">phone number</span></dd></div>
+            <div><dt>WhatsApp</dt><dd><span class="ph">WhatsApp number</span></dd></div>
+            <div><dt>Email</dt><dd><span class="ph">email address</span></dd></div>
+          </dl>
+          <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=D-Fitness%20Hassan%20Karnataka" target="_blank" rel="noopener">
+            <svg class="btn-frame" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true"><path class="body" d="M0 0H220V43L211 52H0Z"/><path class="flood" d="M0 0H220V43L211 52H0Z"/><path class="ring" d="M0.5 0.5H219.5V42.8L210.8 51.5H0.5Z"/></svg>
+            Search on Google Maps <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg><span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7 — Footer -->
+<footer class="site-footer" aria-labelledby="footer-title">
+  <div class="footer-panel">
+    <canvas class="contour" data-contour="--contour-dark" aria-hidden="true"></canvas>
+  </div>
+  <div class="footer-figure" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1000&q=70&auto=format&fit=crop" width="1000" height="1250" loading="lazy" alt="" crossorigin="anonymous">
+  </div>
+  <div class="footer-body">
+    <div class="footer-top">
+      <a class="wordmark" href="#top" aria-label="D-Fitness — back to top" data-reveal="fade" data-delay="120"><span class="sq" aria-hidden="true">D</span><span aria-hidden="true">-Fitness</span></a>
+      <h2 id="footer-title" class="display">
+        <span class="line" data-reveal="words">Keep showing</span>
+        <span class="line"><span data-reveal="words" data-delay="130">up</span><span class="dot" data-reveal="fade" data-delay="240">.</span></span>
+      </h2>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#programs"><span data-reveal="letters" data-delay="260" data-stagger="22" data-config="row">Programs</span></a></li>
+        <li><a href="#approach"><span data-reveal="letters" data-delay="340" data-stagger="22" data-config="row">Approach</span></a></li>
+        <li><a href="#coaches"><span data-reveal="letters" data-delay="420" data-stagger="22" data-config="row">Coaches</span></a></li>
+        <li><a href="#membership"><span data-reveal="letters" data-delay="500" data-stagger="22" data-config="row">Membership</span></a></li>
+        <li><a href="#join"><span data-reveal="letters" data-delay="580" data-stagger="22" data-config="row">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="footer-foot">
+      <div data-reveal="rise" data-delay="640">
+        <p class="copy">© <span data-year>2026</span> D-Fitness, Hassan, Karnataka. All rights reserved.</p>
+        <p class="credit muted">Photography: Unsplash stock images, for illustration only.</p>
+      </div>
+      <a class="btn btn--ghost" href="#join" data-reveal="rise" data-delay="720">
+        <svg class="btn-frame" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true"><path class="body" d="M0 0H220V43L211 52H0Z"/><path class="flood" d="M0 0H220V43L211 52H0Z"/><path class="ring" d="M0.5 0.5H219.5V42.8L210.8 51.5H0.5Z"/></svg>
+        Join now <svg class="arrow" viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 0.35"/></svg>
+      </a>
+      <!-- EDIT: replace with real profile links -->
+      <div class="socials" data-reveal="rise" data-delay="800"><span class="ph">Instagram link</span><span class="ph">Facebook link</span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="asset-banner" role="alert"></div>
+
+<script type="module">
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+// Resolves a token through a probe's computed colour, so var() chains are always substituted.
+const tokenCache = new Map();
+const cssVar = (name) => {
+  if (tokenCache.has(name)) return tokenCache.get(name);
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;color:var(${name})`;
+  document.body.appendChild(probe);
+  const value = getComputedStyle(probe).color;
+  probe.remove();
+  tokenCache.set(name, value);
+  return value;
+};
+
+/* ── Asset failures are made visible ── */
+const banner = document.querySelector(".asset-banner");
+const failed = new Set();
+const reportFailure = (img) => {
+  const url = img.currentSrc || img.src;
+  if (failed.has(url)) return;
+  failed.add(url);
+  img.closest(".plate-fill, .footer-figure")?.classList.add("img-failed");
+  img.style.visibility = "hidden";
+  banner.textContent = `Couldn't load image: ${[...failed].join(", ")}`;
+  banner.classList.add("is-on");
+};
+for (const img of document.images) {
+  if (img.complete && img.naturalWidth === 0 && img.src) reportFailure(img);
+  else img.addEventListener("error", () => reportFailure(img), { once: true });
+}
+
+/* ── Shared ticker: one rAF loop ── */
+const subscribers = new Set();
+let rafId = 0;
+const loop = (time) => {
+  for (const s of [...subscribers]) {
+    if (time - s.last > s.interval) {
+      const dt = s.last ? time - s.last : 16;
+      s.last = time;
+      s.fn(time, dt);
+    }
+  }
+  rafId = subscribers.size ? requestAnimationFrame(loop) : 0;
+};
+const subscribe = (fn, interval = 0) => {
+  const s = { fn, interval, last: 0 };
+  subscribers.add(s);
+  if (!rafId) rafId = requestAnimationFrame(loop);
+  return () => subscribers.delete(s);
+};
+
+/* ── Damped spring (tension / friction, mass 1), 1ms substeps, 64ms cap ── */
+const CONFIG = {
+  reveal: { tension: 90, friction: 26 },
+  item: { tension: 170, friction: 24 },
+  row: { tension: 170, friction: 24 },
+  copy: { tension: 150, friction: 24 },
+  veil: { tension: 70, friction: 24 },
+  clear: { tension: 140, friction: 26 },
+  waiting: { tension: 10, friction: 30 },
+  ready: { tension: 170, friction: 26 },
+};
+class Spring {
+  constructor(value, config) { this.value = value; this.velocity = 0; this.target = value; this.config = config; }
+  step(dtMs) {
+    const dt = Math.min(dtMs, 64);
+    const steps = Math.max(1, Math.round(dt));
+    const h = dt / steps / 1000;
+    const { tension, friction } = this.config;
+    for (let i = 0; i < steps; i++) {
+      const force = -tension * (this.value - this.target) - friction * this.velocity;
+      this.velocity += force * h;
+      this.value += this.velocity * h;
+    }
+    const resting = Math.abs(this.velocity) < 0.01 && Math.abs(this.target - this.value) < 0.001;
+    if (resting) { this.value = this.target; this.velocity = 0; }
+    return !resting;
+  }
+}
+const animate = (config, delay, update, done) => {
+  if (reduce) { update(1); done?.(); return; }
+  const spring = new Spring(0, config);
+  spring.target = 1;
+  const start = () => {
+    const stop = subscribe((_, dt) => {
+      const moving = spring.step(dt);
+      update(spring.value);
+      if (!moving) { stop(); done?.(); }
+    });
+  };
+  delay ? setTimeout(start, delay) : start();
+};
+
+/* ── Text engine and block reveals ── */
+const splitText = (el, kind) => {
+  const text = el.textContent.trim().replace(/\s+/g, " ");
+  el.textContent = "";
+  const sr = document.createElement("span");
+  sr.className = "sr-only";
+  sr.textContent = text;
+  const visual = document.createElement("span");
+  visual.className = `split${kind === "letters" ? " split--letters" : ""}`;
+  visual.setAttribute("aria-hidden", "true");
+  const units = kind === "words" ? text.split(" ") : [...text];
+  const offset = kind === "words" ? 0.35 : 0.3;
+  for (const unit of units) {
+    const span = document.createElement("span");
+    span.className = "u";
+    span.textContent = unit === " " ? "\u00a0" : unit;
+    span.style.opacity = "0";
+    span.style.transform = `translateY(${offset}em)`;
+    visual.appendChild(span);
+  }
+  el.append(sr, visual);
+  return { units: [...visual.children], offset };
+};
+
+const RISE = { rise: 0.75, "rise-lg": 1.25 };
+const prepared = new Map();
+const prepare = (el) => {
+  const kind = el.dataset.reveal;
+  if (kind === "words" || kind === "letters") prepared.set(el, splitText(el, kind));
+  else if (kind === "rule") el.style.setProperty("--rule", "0");
+  if (RISE[kind]) el.style.transform = `translateY(${RISE[kind]}rem)`;
+};
+const play = (el) => {
+  const kind = el.dataset.reveal;
+  const delay = Number(el.dataset.delay || 0);
+  const config = CONFIG[el.dataset.config] || (kind === "letters" ? CONFIG.row : CONFIG.reveal);
+  if (kind === "words" || kind === "letters") {
+    const { units, offset } = prepared.get(el);
+    const stagger = Number(el.dataset.stagger || (kind === "words" ? 110 : 26));
+    units.forEach((unit, i) => animate(config, delay + i * stagger, (v) => {
+      unit.style.opacity = clamp01(v);
+      unit.style.transform = `translateY(${(1 - v) * offset}em)`;
+    }, () => { unit.style.transform = ""; }));
+    return;
+  }
+  if (kind === "rule") {
+    animate(CONFIG.item, delay, (v) => {
+      el.style.setProperty("--rule", clamp01(v));
+      el.style.opacity = clamp01(v * 1.4);
+    });
+    return;
+  }
+  const y = RISE[kind] || 0;
+  animate(config, delay, (v) => {
+    el.style.opacity = clamp01(v);
+    if (y) el.style.transform = `translateY(${(1 - v) * y}rem)`;
+  }, () => { el.style.transform = ""; });
+};
+
+const revealables = [...document.querySelectorAll("[data-reveal]")];
+if (!reduce) revealables.forEach(prepare);
+
+const armReveals = () => {
+  if (reduce) return;
+  const onEnter = (entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      play(entry.target);
+    }
+  };
+  const io = new IntersectionObserver(onEnter, { rootMargin: "0% 0% -12% 0%" });
+  // The footer's foot row sits at the very end of the page and can never clear an inset margin.
+  const ioEnd = new IntersectionObserver(onEnter, { rootMargin: "0px" });
+  revealables.forEach((el) => (el.closest(".site-footer") ? ioEnd : io).observe(el));
+};
+
+/* ── Loading veil: creeps to 0.7, completes on ready, clears, then lifts ── */
+const veil = document.querySelector(".veil");
+const veilFill = veil.querySelector(".fill");
+const veilMeter = veil.querySelector(".veil-meter span");
+const veilContent = veil.querySelector(".veil-content");
+const veilName = veil.querySelector(".veil-name");
+const heroImg = document.getElementById("hero-img");
+
+const handover = () => armReveals();
+
+if (reduce) {
+  veil.remove();
+  handover();
+} else {
+  const progress = new Spring(0, CONFIG.waiting);
+  progress.target = 0.7;
+  const stopProgress = subscribe((_, dt) => {
+    progress.step(dt);
+    const p = clamp01(progress.value);
+    veilFill.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
+    veilMeter.style.transform = `scaleX(${p})`;
+  });
+  animate(CONFIG.copy, 260, (v) => {
+    veilName.style.opacity = clamp01(v);
+    veilName.style.transform = `translateY(${(1 - v) * 0.6}rem)`;
+  });
+
+  const timeout = new Promise((resolve) => setTimeout(resolve, 4500));
+  const imageReady = heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve();
+  Promise.race([Promise.all([document.fonts.ready, imageReady]), timeout]).then(() => {
+    progress.config = CONFIG.ready;
+    progress.target = 1;
+    veil.style.pointerEvents = "none";
+    veil.setAttribute("aria-label", "Loaded");
+    animate(CONFIG.clear, 0, (v) => {
+      veilContent.style.opacity = 1 - clamp01(v);
+      veilContent.style.transform = `translateY(${-v * 0.75}rem)`;
+      veilMeter.parentElement.style.opacity = 1 - clamp01(v);
+    });
+    setTimeout(() => {
+      stopProgress();
+      handover();
+      animate(CONFIG.veil, 0, (v) => { veil.style.opacity = 1 - clamp01(v); });
+      const started = performance.now();
+      const stopWatch = subscribe(() => {
+        if (Number(getComputedStyle(veil).opacity) <= 0.004 || performance.now() - started > 3000) {
+          stopWatch();
+          veil.remove();
+        }
+      });
+    }, 430 + 240);
+  });
+}
+
+/* ── Header state & mobile menu ── */
+const header = document.querySelector(".site-header");
+const burger = document.querySelector(".burger");
+const sheet = document.getElementById("menu-sheet");
+const closeBtn = sheet.querySelector(".sheet-close");
+const openMenu = () => {
+  sheet.classList.add("is-open");
+  burger.setAttribute("aria-expanded", "true");
+  document.documentElement.style.overflow = "hidden";
+  closeBtn.focus();
+  sheet.querySelectorAll("nav li").forEach((li, i) => {
+    li.style.opacity = reduce ? "1" : "0";
+    animate(CONFIG.item, 120 + i * 55, (v) => {
+      li.style.opacity = clamp01(v);
+      li.style.transform = `translateY(${(1 - v) * 0.75}rem)`;
+    });
+  });
+};
+const closeMenu = (restoreFocus = true) => {
+  if (!sheet.classList.contains("is-open")) return;
+  sheet.classList.remove("is-open");
+  burger.setAttribute("aria-expanded", "false");
+  document.documentElement.style.overflow = "";
+  if (restoreFocus) burger.focus();
+};
+burger.addEventListener("click", openMenu);
+closeBtn.addEventListener("click", () => closeMenu());
+sheet.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", () => closeMenu(false)));
+sheet.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+  if (e.key !== "Tab") return;
+  const focusables = [...sheet.querySelectorAll("a, button")];
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) closeMenu(false); });
+
+/* ── Chequered dissolve seams ── */
+const CELL = 24, SOLID_UNTIL = 0.16, LIFT = 2, ACCENT_SHARE = 0.06;
+const hash = (x, y) => {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+};
+const seams = [...document.querySelectorAll(".seam")].map((canvas) => ({ canvas, progress: -1 }));
+const renderSeam = (seam, force) => {
+  const { canvas } = seam;
+  const rect = canvas.getBoundingClientRect();
+  const vh = innerHeight;
+  const progress = clamp01((vh - rect.top) / vh);
+  if (!force && Math.abs(progress - seam.progress) < 0.002) return;
+  seam.progress = progress;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const w = Math.round(width * ratio), h = Math.round(height * ratio);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const surface = cssVar(canvas.dataset.seam);
+  const accent = cssVar(canvas.dataset.seamAccent || "--accent");
+  const columns = Math.ceil(width / CELL), rows = Math.ceil(height / CELL), lift = progress * LIFT;
+  for (let y = 0; y < rows; y++) {
+    const depth = y / Math.max(1, rows - 1) + lift;
+    if (depth > 1) break;
+    const solid = depth <= SOLID_UNTIL;
+    const fade = clamp01(1 - (depth - SOLID_UNTIL) / (1 - SOLID_UNTIL));
+    if (!solid && fade <= 0) break;
+    for (let x = 0; x < columns; x++) {
+      if (!solid) {
+        if ((x + y) % 2 !== 0) continue;
+        if (hash(x, y) > fade) continue;
+      }
+      ctx.fillStyle = !solid && hash(x + 101, y + 57) < ACCENT_SHARE ? accent : surface;
+      ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+    }
+  }
+};
+
+/* ── Sticky stack: covered layers recede ── */
+const RECEDE_SCALE = 0.9, RECEDE_SHADE = 0.55;
+const phone = matchMedia("(max-width: 639px)");
+const layers = [...document.querySelectorAll(".layer")];
+const pinned = layers.slice(0, -1).map((layer, i) => ({
+  layer,
+  inner: layer.querySelector(".layer-inner"),
+  shade: layer.querySelector(".layer-shade"),
+  next: layers[i + 1],
+}));
+const fitStack = () => {
+  // A layer taller than the screen pins by its foot, so all of it is read before it is covered.
+  for (const layer of layers) layer.style.setProperty("--stick", `${Math.min(0, innerHeight - layer.offsetHeight)}px`);
+};
+const applyStack = () => {
+  const view = innerHeight || 1;
+  const shrink = reduce || phone.matches ? 0 : 1 - RECEDE_SCALE;
+  for (const { inner, shade, next } of pinned) {
+    const p = clamp01(1 - next.getBoundingClientRect().top / view);
+    inner.style.transform = p > 0 && shrink > 0 ? `scale(${1 - shrink * p})` : "";
+    inner.style.willChange = p > 0 && shrink > 0 ? "transform" : "";
+    shade.style.opacity = `${RECEDE_SHADE * p}`;
+    inner.style.visibility = p >= 1 ? "hidden" : "visible";
+  }
+};
+
+/* ── Join rail: white thread + turning marker ── */
+const rail = document.querySelector(".rail");
+const railProgress = rail.querySelector(".rail-progress");
+const railMark = rail.querySelector(".rail-mark");
+const applyRail = () => {
+  const rect = rail.getBoundingClientRect();
+  const p = clamp01((innerHeight * 0.6 - rect.top) / Math.max(1, rect.height));
+  const run = p * rect.height;
+  railProgress.style.height = `${run}px`;
+  railMark.style.transform = `translateY(${run}px) rotate(${reduce ? 45 : p * 1800}deg)`;
+};
+
+/* ── Footer figure rides back into place as the page bottoms out ── */
+const footer = document.querySelector(".site-footer");
+const footerFigure = document.querySelector(".footer-figure");
+const applyFooter = () => {
+  if (reduce) return;
+  const rect = footer.getBoundingClientRect();
+  const p = clamp01((innerHeight - rect.top) / Math.max(1, rect.height));
+  footerFigure.style.transform = `translateY(${(1 - p) * 60}px)`;
+};
+
+let scrollQueued = false;
+const onScroll = () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    scrollQueued = false;
+    header.classList.toggle("is-scrolled", scrollY > 24);
+    applyStack();
+    applyRail();
+    applyFooter();
+    for (const seam of seams) renderSeam(seam, false);
+  });
+};
+const onResize = () => {
+  fitStack();
+  for (const seam of seams) renderSeam(seam, true);
+  onScroll();
+};
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onResize);
+document.fonts.ready.then(onResize);
+onResize();
+// Late-loading images can change layer heights.
+addEventListener("load", onResize);
+
+/* ── Contour backdrops: marching squares over the four-sine field ── */
+const LINE_SCALE = 3.8, LINE_COUNT = 2.5, WAVE_AMOUNT = 0.37, WAVE_SPEED = 1.66, LINE_OPACITY = 0.85, CELLS = 96;
+const field = (x, y, t) => {
+  let f = Math.sin(x * 1.0 + t * 0.6) * 0.5;
+  f += Math.sin(y * 0.85 - t * 0.45) * 0.45;
+  f += Math.sin((x + y) * 0.65 + t * 0.35) * 0.35;
+  f += Math.sin((x - y) * 0.95 - t * 0.55) * 0.25;
+  return f * 0.5 + 0.5;
+};
+const startTime = performance.now();
+const drawContour = (canvas, now) => {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const w = Math.round(width * ratio), h = Math.round(height * ratio);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const t = ((now - startTime) / 1000) * WAVE_SPEED;
+  const cols = width >= height ? CELLS : Math.max(8, Math.round((CELLS * width) / height));
+  const rows = Math.max(8, Math.round((cols * height) / width));
+  const stepX = width / cols, stepY = height / rows, aspect = width / height;
+  const values = new Float32Array((cols + 1) * (rows + 1));
+  for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+    const nx = ((i / cols) * 2 - 1) * aspect * LINE_SCALE;
+    const ny = ((j / rows) * 2 - 1) * LINE_SCALE;
+    const qx = nx + Math.sin(ny * 0.8 + t * 0.7) * WAVE_AMOUNT;
+    const qy = ny + Math.cos(nx * 0.7 - t * 0.6) * WAVE_AMOUNT;
+    values[j * (cols + 1) + i] = field(qx, qy, t) * LINE_COUNT;
+  }
+  ctx.strokeStyle = cssVar(canvas.dataset.contour);
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = LINE_OPACITY;
+  ctx.beginPath();
+  const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+  for (let level = 0.5; level < LINE_COUNT; level += 1) {
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const a = values[j * (cols + 1) + i], b = values[j * (cols + 1) + i + 1];
+      const c = values[(j + 1) * (cols + 1) + i + 1], d = values[(j + 1) * (cols + 1) + i];
+      const index = (a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0);
+      if (index === 0 || index === 15) continue;
+      const x0 = i * stepX, y0 = j * stepY;
+      const top = [x0 + stepX * ((level - a) / (b - a)), y0];
+      const right = [x0 + stepX, y0 + stepY * ((level - b) / (c - b))];
+      const bottom = [x0 + stepX * ((level - d) / (c - d)), y0 + stepY];
+      const left = [x0, y0 + stepY * ((level - a) / (d - a))];
+      switch (index) {
+        case 1: case 14: seg(left, bottom); break;
+        case 2: case 13: seg(bottom, right); break;
+        case 3: case 12: seg(left, right); break;
+        case 4: case 11: seg(top, right); break;
+        case 6: case 9: seg(top, bottom); break;
+        case 7: case 8: seg(left, top); break;
+        case 5: seg(left, top); seg(bottom, right); break;
+        case 10: seg(left, bottom); seg(top, right); break;
+      }
+    }
+  }
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+};
+for (const canvas of document.querySelectorAll("canvas[data-contour]")) {
+  drawContour(canvas, startTime);
+  if (reduce) continue;
+  let stop = null, linger = 0;
+  const start = () => {
+    if (stop) return;
+    stop = subscribe((now) => {
+      drawContour(canvas, now);
+      if (canvas.dataset.visible === "0" && ++linger > 10) { stop(); stop = null; }
+    }, 24);
+  };
+  new IntersectionObserver(([entry]) => {
+    canvas.dataset.visible = entry.isIntersecting ? "1" : "0";
+    if (entry.isIntersecting) { linger = 0; start(); }
+  }).observe(canvas);
+  addEventListener("resize", () => drawContour(canvas, performance.now()));
+}
+
+/* ── Hero plate leans gently toward the cursor ── */
+const tilt = document.querySelector("[data-tilt]");
+if (tilt && finePointer && !reduce) {
+  const target = { x: 0, y: 0 }, current = { x: 0, y: 0 };
+  addEventListener("pointermove", (e) => {
+    target.x = (e.clientX / innerWidth) * 2 - 1;
+    target.y = (e.clientY / innerHeight) * 2 - 1;
+  }, { passive: true });
+  subscribe(() => {
+    if (scrollY > innerHeight * 1.15) return;
+    current.x += (target.x - current.x) * 0.08;
+    current.y += (target.y - current.y) * 0.08;
+    tilt.style.transform = `translate3d(${current.x * -10}px, ${current.y * -8}px, 0)`;
+  });
+}
+
+document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+</script>
+</body>
+</html>
